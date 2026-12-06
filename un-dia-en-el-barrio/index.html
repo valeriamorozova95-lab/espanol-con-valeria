@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un día en el barrio · Español con Valeria</title>
+<meta name="description" content="Испанский A2. Интерактивный урок на 45 минут о привычках, районе и прошедших временах.">
+<style>
+:root { --bg:#fbf7ef; --paper:#fffdf7; --ink:#293d33; --green:#275442; --terra:#a05231; --line:#e8e0d4; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.65 system-ui,sans-serif; }
+main { max-width:1100px; margin:auto; padding:24px; }
+a { color:var(--green); text-underline-offset:3px; }
+header { background:#264d40; color:#fff7e7; padding:36px; border-radius:12px; margin:20px 0; }
+header p { margin:0; max-width:690px; }
+header small { letter-spacing:.075em; }
+h1,h2,h3 { font-family:Georgia,serif; line-height:1.2; }
+h1 { font-size:clamp(34px,5vw,52px); margin:12px 0; }
+h2 { font-size:29px; color:var(--green); margin:0; }
+h3 { font-size:22px; color:var(--green); margin:22px 0 8px; }
+section { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:24px; margin:20px 0; }
+.heading { display:flex; align-items:baseline; justify-content:space-between; gap:8px 18px; flex-wrap:wrap; }
+.heading small,summary,article small { color:var(--terra); font-size:.875rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:12px; }
+article,.row { border:1px solid var(--line); border-radius:8px; padding:14px; }
+article small { display:block; margin-top:5px; }
+.row { margin:8px 0; }
+.practice .row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; }
+.practice label { flex:1 1 270px; }
+button,summary { cursor:pointer; }
+button { background:var(--green); color:#fff; border:1px solid var(--green); border-radius:7px; padding:7px 13px; font:inherit; }
+button:hover { background:#193d30; }
+button[data-action="reset"] { background:transparent; color:var(--green); }
+select,input { font:inherit; border:1px solid #aebfb4; border-radius:6px; padding:5px 8px; background:var(--paper); color:var(--ink); min-width:min(210px,100%); max-width:100%; }
+:focus-visible { outline:2px solid #a05231; outline-offset:3px; }
+.controls { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.ok { border-color:#37845d; background:#f0f8ef; box-shadow:inset 3px 0 #37845d; }
+.bad { border-color:#bd654b; background:#fff3ec; box-shadow:inset 3px 0 #bd654b; }
+.answer,.feedback { color:var(--green); font-weight:650; }
+.feedback { margin:8px 0 0; }
+.feedback:empty { margin:0; }
+details { margin-top:8px; }
+li { padding:3px 0; }
+footer { margin:20px 0 8px; color:var(--green); }
+@media(max-width:600px) { main { padding:12px; } header,section { padding:18px; } h2 { font-size:25px; } .practice select,.practice input { width:100%; } }
+</style>
+</head>
+<body><main>
+<a href="../">← Español con Valeria</a>
+<header><small>A2 · 45 MIN · GRAMÁTICA Y CONVERSACIÓN</small><h1 lang="es">Un día en el barrio</h1><p>Бытовая лексика, местоимения и рассказ о прошлом. Для индивидуального занятия или работы в паре.</p></header>
+<section><div class="heading"><h2>1. Calentamiento</h2><small>0–5 мин</small></div>
+<p>Ответьте устно и добавьте одну деталь о времени, месте или причине.</p>
+<div lang="es"><div class="grid"><article>¿Qué haces todos los días antes de salir de casa?</article>
+<article>¿Dónde haces la compra normalmente? ¿Vas a pie o en bici?</article>
+<article>¿Qué haces cuando vuelves a casa?</article></div></div>
+<p><strong>Modelo</strong> <em lang="es">Cuando vuelvo a casa, me pongo a preparar la cena.</em></p>
+</section>
+<section><div class="heading"><h2>2. Recados y servicios</h2><small>5–13 мин</small></div>
+<p>Подберите выражение к ситуации и произнесите полную реплику.</p>
+<div class="practice">
+<div class="row"><label for="vocab-0">Утром нужно зайти на почту и в банк.</label><select id="vocab-0" lang="es" data-answer="hacer recados"><option value="">Elige…</option><option>trabajar por turnos</option><option>hacer recados</option><option>a distancia</option></select></div>
+<div class="row"><label for="vocab-1">Ты работаешь четыре часа в день.</label><select id="vocab-1" lang="es" data-answer="trabajar a tiempo parcial"><option value="">Elige…</option><option>trabajar a tiempo parcial</option><option>a domicilio</option><option>hacer recados</option></select></div>
+<div class="row"><label for="vocab-2">Иногда ты работаешь днём, иногда ночью.</label><select id="vocab-2" lang="es" data-answer="trabajar por turnos"><option value="">Elige…</option><option>a distancia</option><option>trabajar a tiempo parcial</option><option>trabajar por turnos</option></select></div>
+<div class="row"><label for="vocab-3">Абонемент стоил 40 евро, сейчас стоит 20.</label><select id="vocab-3" lang="es" data-answer="un bono a mitad de precio"><option value="">Elige…</option><option>un bono a mitad de precio</option><option>hacer recados</option><option>a domicilio</option></select></div>
+<div class="row"><label for="vocab-4">Мастер может приехать к тебе домой.</label><select id="vocab-4" lang="es" data-answer="a domicilio"><option value="">Elige…</option><option>a distancia</option><option>a domicilio</option><option>trabajar por turnos</option></select></div>
+<div class="row"><label for="vocab-5">Компьютер можно починить удалённо.</label><select id="vocab-5" lang="es" data-answer="a distancia"><option value="">Elige…</option><option>hacer recados</option><option>a domicilio</option><option>a distancia</option></select></div>
+<div class="controls"><button type="button" data-action="check">Comprobar</button><button type="button" data-action="show">Mostrar respuestas</button><button type="button" data-action="reset">Reiniciar</button></div><p class="feedback" aria-live="polite"></p></div>
+<details><summary>Ver ejemplos completos</summary><div class="answer" lang="es"><ol><li>Por la mañana tengo que hacer unos recados.</li><li>Trabajo a tiempo parcial.</li><li>Trabajo por turnos.</li><li>El bono está a mitad de precio.</li><li>¿Hacen reparaciones a domicilio?</li><li>¿Pueden reparar el ordenador a distancia?</li></ol></div></details>
+<h3>Dos llamadas</h3><p>Позвоните в спортзал и в компьютерную мастерскую. В мастерской сначала спросите про ноутбуки, затем уточните, как делают ремонт.</p><p lang="es">Buenos días, ¿tienen ordenadores portátiles?</p>
+</section>
+<section><div class="heading"><h2>3. En mi barrio</h2><small>13–20 мин</small></div>
+<p>Ответьте новому соседу полным предложением. Используйте подсказки.</p>
+<div class="grid"><article><span lang="es">¿Hay una piscina en el barrio? ¿Cómo es? ¿Dónde está?</span><small>Бассейн есть. Общественный. Рядом с рынком.</small><details><summary>Mostrar respuesta</summary><div class="answer" lang="es">Hay una piscina. Es pública. Está al lado del mercado.</div></details></article>
+<article><span lang="es">¿Dónde y a qué hora es la reunión de vecinos?</span><small>На третьем этаже, в шесть.</small><details><summary>Mostrar respuesta</summary><div class="answer" lang="es">La reunión es en la tercera planta, a las seis.</div></details></article>
+<article><span lang="es">¿El gimnasio está lejos? ¿Cómo es?</span><small>В пяти минутах пешком. Вечером слишком шумный.</small><details><summary>Mostrar respuesta</summary><div class="answer" lang="es">El gimnasio está a cinco minutos a pie. Por la tarde es demasiado ruidoso.</div></details></article>
+<article><span lang="es">¿Qué tiempo hace hoy? ¿A cuántos grados estamos?</span><small>Холодно. −2 °C.</small><details><summary>Mostrar respuesta</summary><div class="answer" lang="es">Hace frío. Estamos a dos grados bajo cero.</div></details></article></div>
+<p>Скажите по-испански «очень известный актёр», «малоизвестный актёр» и «слишком много людей».</p>
+<details><summary>Mostrar respuesta</summary><div class="answer" lang="es">Un actor muy conocido. Un actor poco conocido. Demasiada gente.</div></details>
+</section>
+<section><div class="heading"><h2>4. ¿A quién? ¿De quién?</h2><small>20–29 мин</small></div>
+<h3>Doler y apetecer</h3><p>Составьте четыре реплики по подсказкам.</p><div lang="es"><div class="grid"><article>yo + la espalda</article>
+<article>nosotros + los pies</article>
+<article>tú + un café</article>
+<article>Ana + unas tapas</article></div></div>
+<details><summary>Mostrar respuestas</summary><div class="answer" lang="es">Me duele la espalda. Nos duelen los pies. ¿Te apetece un café? A Ana le apetecen unas tapas.</div></details>
+<h3>Mini diálogos</h3><p>Заполните пропуски и разыграйте два диалога.</p>
+<div lang="es"><div class="practice">
+<div class="row"><label for="pron-0">—¿De quién es esta mochila? —Es ___. Me la regalaron para mi cumpleaños.</label><select id="pron-0" lang="es" data-answer="mía"><option value="">Elige…</option><option>mi</option><option>mío</option><option>mía</option></select></div>
+<div class="row"><label for="pron-1">—¿Me ___ tus apuntes? He perdido ___. —Sí, te los dejo.</label><select id="pron-1" lang="es" data-answer="dejas / los míos"><option value="">Elige…</option><option>dejo / los tuyos</option><option>dejas / los míos</option><option>dejas / las mías</option></select></div>
+<div class="row"><label for="pron-2">—¿Me recomiendas la piscina? —Sí, ___ recomiendo. Está muy cerca.</label><select id="pron-2" lang="es" data-answer="te la"><option value="">Elige…</option><option>te la</option><option>te lo</option><option>se la</option></select></div>
+<div class="row"><label for="pron-3">—¿Le das las llaves a Ana? —Sí, ___ doy después de comer.</label><select id="pron-3" lang="es" data-answer="se las"><option value="">Elige…</option><option>se los</option><option>le las</option><option>se las</option></select></div>
+<div class="controls"><button type="button" data-action="check">Comprobar</button><button type="button" data-action="show">Mostrar respuestas</button><button type="button" data-action="reset">Reiniciar</button></div><p class="feedback" aria-live="polite"></p></div></div>
+<p>Замените <em lang="es">la piscina</em> на <em lang="es">el gimnasio</em>, а <em lang="es">las llaves</em> на <em lang="es">el regalo</em>. Скажите обе реплики заново.</p><details><summary>Mostrar respuestas</summary><div class="answer" lang="es">Te lo recomiendo. Se lo doy después de comer.</div></details>
+</section>
+<section><div class="heading"><h2>5. Antes, ayer y hace un momento</h2><small>29–38 мин</small></div>
+<p>Поставьте глаголы в нужную форму. Если пропусков несколько, разделите ответы косой чертой. Во второй фразе объясните, что уже происходило и что случилось. В третьей назовите период, который ещё продолжается.</p>
+<div lang="es"><div class="practice">
+<div class="row"><label for="pasado-0">Antes ___ (trabajar, yo) por turnos. Ahora trabajo a tiempo parcial.</label><input id="pasado-0" lang="es" data-answer="trabajaba" autocomplete="off" spellcheck="false"></div>
+<div class="row"><label for="pasado-1">Ayer, cuando ___ (salir, nosotros) de casa, ya ___ (llover). Por eso ___ (volver, nosotros) a por el paraguas.</label><input id="pasado-1" lang="es" data-answer="salimos / llovía / volvimos" autocomplete="off" spellcheck="false"></div>
+<div class="row"><label for="pasado-2">El mes pasado ___ (ir, nosotros) al cine una vez. Este mes ya ___ (ir, nosotros) dos veces. Usa el perfecto para el período que sigue abierto.</label><input id="pasado-2" lang="es" data-answer="fuimos / hemos ido" autocomplete="off" spellcheck="false"></div>
+<div class="row"><label for="pasado-3">—¿Cuánto tiempo llevas ___ (vivir) aquí? —Seis meses.</label><input id="pasado-3" lang="es" data-answer="viviendo" autocomplete="off" spellcheck="false"></div>
+<div class="row"><label for="pasado-4">—¿Hace mucho que estás aquí? —No, acabo ___ llegar.</label><input id="pasado-4" lang="es" data-answer="de" autocomplete="off" spellcheck="false"></div>
+<div class="controls"><button type="button" data-action="check">Comprobar</button><button type="button" data-action="show">Mostrar respuestas</button><button type="button" data-action="reset">Reiniciar</button></div><p class="feedback" aria-live="polite"></p></div></div>
+<h3>Ahora habla</h3><p>Ответьте про себя. Задайте уточняющий вопрос <span lang="es">¿Desde cuándo?</span> или <span lang="es">¿Por qué?</span></p>
+<div lang="es"><div class="grid"><article>¿Qué hacías antes y ahora haces de otra manera?</article>
+<article>¿Qué has hecho ya hoy?</article>
+<article>¿Qué acabas de hacer?</article></div></div>
+</section>
+<section><div class="heading"><h2>6. Un vecino nuevo</h2><small>38–43 мин</small></div>
+<p>За минуту подготовьтесь к разговору. Ответьте новому соседу и задайте один встречный вопрос. В конце повторите одну исправленную реплику.</p>
+<div lang="es"><div class="grid"><article>¿Dónde haces la compra? ¿Se puede ir a pie?</article>
+<article>¿Qué gimnasio me recomiendas? ¿Cuánto cuesta el bono?</article>
+<article>¿Cuánto tiempo llevas viviendo aquí?</article>
+<article>¿Qué pasó ayer en el edificio?<small>20:00 · se fue la luz · todos los vecinos / salir al pasillo</small></article></div></div>
+</section>
+<section><div class="heading"><h2>7. Tres frases sin mirar</h2><small>43–45 мин</small></div>
+<p>Скажите три реплики по-испански, затем сверьтесь с ответами.</p><div class="row">Собрание на третьем этаже, а бассейн рядом с рынком.<details><summary>Mostrar respuesta</summary><div class="answer" lang="es">La reunión es en la tercera planta y la piscina está al lado del mercado.</div></details></div>
+<div class="row">Я только что сделал(а) покупки.<details><summary>Mostrar respuesta</summary><div class="answer" lang="es">Acabo de hacer la compra.</div></details></div>
+<div class="row">Ты рекомендуешь мне этот спортзал? — Да, рекомендую.<details><summary>Mostrar respuesta</summary><div class="answer" lang="es">¿Me recomiendas este gimnasio? — Sí, te lo recomiendo.</div></details></div>
+</section>
+<footer>Español con Valeria</footer>
+</main>
+<script>
+const normalize = value => value.trim().normalize("NFC").toLowerCase().replace(/\s*\/\s*/g, "/").replace(/\s+/g, " ");
+for (const practice of document.querySelectorAll(".practice")) {
+  const fields = [...practice.querySelectorAll("[data-answer]")];
+  const feedback = practice.querySelector(".feedback");
+  const clearFeedback = () => {
+    fields.forEach(field => {
+      field.closest(".row").classList.remove("ok", "bad");
+      field.removeAttribute("aria-invalid");
+    });
+    feedback.textContent = "";
+  };
+  practice.addEventListener("input", clearFeedback);
+  practice.addEventListener("click", event => {
+    const action = event.target.closest("button[data-action]")?.dataset.action;
+    if (!action) return;
+    if (action === "reset") {
+      fields.forEach(field => { field.value = ""; });
+      clearFeedback();
+      fields[0].focus();
+      return;
+    }
+    const show = action === "show";
+    let correct = 0;
+    for (const field of fields) {
+      if (show) field.value = field.dataset.answer;
+      const matches = normalize(field.value) === normalize(field.dataset.answer);
+      field.closest(".row").classList.toggle("ok", matches);
+      field.closest(".row").classList.toggle("bad", !matches);
+      field.setAttribute("aria-invalid", String(!matches));
+      if (matches) correct += 1;
+    }
+    feedback.textContent = show ? "Respuestas mostradas." : correct + " / " + fields.length + " respuestas correctas";
+  });
+}
+</script>
+</body></html>
