@@ -59,6 +59,24 @@ section>small{display:inline-flex;align-items:center;gap:12px}
 .arrive{animation:arrive .55s ease-out}
 @media(max-width:620px){#post figure{width:44%;padding:5px;margin:6px 0 12px 12px}.postage{width:79px;height:70px;font-size:9px}#post article{font-size:18px}.signature{font-size:26px}}
 @media(prefers-reduced-motion:reduce){#lights i,#lights b,.wax,.arrive,#pass .fresh{animation:none}}
+</style><style>
+#tokens{gap:4px;padding:6px;border-color:#bc8a55;top:56px}
+#tokens button{font-size:clamp(16px,1.42vw,21px);line-height:1.13;padding:3px 4px;min-height:clamp(32px,5.1vh,43px);border-radius:8px;letter-spacing:-.02em}
+#tokens button:not(.on,.used),#s5 .quiz button:not(.ok,.bad),#menu button:not(.on){background:#ecddc2;border:1px solid #caba97}
+#tokens button.on{outline:1px solid #ffc76f}
+#a button{border-width:1px;padding:2px;justify-content:flex-start}
+#a button:not(.ok,.bad),#s5 .card{background:#15453e;color:#fff0d6;border:1px solid #967e54}
+#a .word,#s5 .food{clip-path:inset(2% round 8px);margin-bottom:1px}
+#a span{min-height:1.65em;line-height:1.15;padding:2px}
+#s5 .quiz .card,#table .card{padding:4px 4px 7px;border-radius:12px}
+#s5 .quiz b{display:block;margin:7px 5px 10px;font-size:clamp(18px,1.5vw,23px)}
+#s5 .quiz p{margin:0}
+#s5 .quiz button{margin:4px auto;padding:5px 4px;border-radius:8px;width:96%}
+#s5 .quiz output{color:#ffe0a2;margin:5px}
+#s5 .quiz output:empty{display:none}
+#menu button{padding:6px 9px}
+@media(min-width:721px) and (min-height:621px){#work{grid-template-columns:clamp(210px,19vw,286px) 1fr}#tokens{grid-template-rows:repeat(12,min(5.7vh,46px))}#tokens button{min-height:0;font-size:clamp(16px,1.42vw,21px)}}
+@media(max-width:720px),(max-height:620px){#tokens button{font-size:clamp(13px,2.4vw,16px);min-height:0;padding:4px 2px}}
 </style><main><div id="snow" aria-hidden="true"></div><header><button id="winter" onclick="snowfall()">❄ Nieve</button><div><small>Español · A2 · 60 minutos</small><h1>Entre luces<br><em>y palmeras</em></h1>Un viaje navideño por España y América Latina<a href="#s1">Empezar el viaje ↓</a></div></header><nav></nav><div id="lesson"></div><footer>✦ ¡Feliz Navidad! ✦</footer></main>
 <script>
 const $=id=>document.getElementById(id),join=(a,f)=>a.map(f).join(''),mix=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),pic=(n,c='food')=>'<div class="'+c+'" style="background-position:'+n%4*100/3+'% '+Math.floor(n/4)*50+'%"></div>',btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',card=s=>'<div class="card">'+s+'</div>'
