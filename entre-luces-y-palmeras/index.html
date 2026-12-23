@@ -12,23 +12,23 @@ nav{border-block:1px solid #c39353;background:#062e2bf7;box-shadow:0 5px 22px #0
 @media(max-width:550px){#s1 .grid{grid-template-columns:1fr}#lesson{width:92%}.quiz.grid{grid-template-columns:1fr}#s1 .card{display:flex;align-items:center;text-align:left;padding:8px;gap:10px;font-size:19px}#s1 .card div{width:38%;flex:none;margin:0}.card{padding:6px}#s2 select{padding-inline:1px;font-size:13px}h1{font-size:15vw}body:before{background-size:110% 100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 button:not(.go,.on,.bad,.ok,.hint){color:#183f35}.map button:not(.go){color:white}</style><link rel=stylesheet href="atlas.css"><style>
-#s1 .grid{max-width:820px;margin:24px auto}#s1 .card{font-size:clamp(17px,1.5vw,22px);padding:14px}#s1 .card div{width:min(100%,145px);margin:0 auto 12px}#s1 .card:nth-child(2){transform:none}
-#work{display:grid;grid-template-columns: minmax(205px,29%) 1fr;gap:14px;align-items:start;margin:20px auto;max-width:1150px}
+#s1 .grid{max-width:945px;margin:24px auto}#s1 .card{font-size:clamp(17px,1.5vw,22px);padding:14px}#s1 .card div{width:min(100%,226px);margin:0 auto 12px}#s1 .card:nth-child(2){transform:none}
+#work{display:grid;grid-template-columns: minmax(205px,24%) 1fr;gap:14px;align-items:start;margin:20px auto;max-width:1230px}
 #tokens{position:sticky;top:64px;z-index:2;background:#782433;padding:10px;border:1px solid #ffc981;border-radius:14px;display:grid;gap:5px}
 #tokens button,#a button{margin:0;font:600 clamp(13px,1.1vw,17px)/1.2 system-ui;padding:7px 4px;touch-action:manipulation}
 #tokens button{cursor:grab}#tokens .used{background:#e2c6af;text-decoration:line-through}#tokens button.on{background:#ffcf70;color:#301813;outline:2px solid white;text-decoration:none}
 #a{grid-template-columns:repeat(4,1fr);margin:0;gap:10px}
 #a button{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid #e3cda4}
-#a .word{max-width:137px;margin:0 auto 4px}
+#a .word{max-width:210px;margin:0 auto 4px}
 #a span{display:grid;place-items:center;min-height:2.45em}#a button.over{outline:4px solid #ffbc42}#a .bad{border-color:#e54639}#a .ok{border-color:#469344}
 #atlas{position:relative;aspect-ratio:2;background-size:100% 100%;margin:22px auto;max-width:1100px;border-radius:14px;box-shadow:0 12px 28px #001c204d}
 #atlas svg{display:block;width:100%}#atlas button{position:absolute;transform:translate(-50%,-50%);margin:0;background:#80192a;color:white;border:1px solid #ffd78e;box-shadow:0 3px 7px #0005;font-size:clamp(12px,1.3vw,19px);border-radius:24px;padding:5px 10px}#atlas button:hover{transform:translate(-50%,-50%) scale(1.05)!important;background:#105a49}
 #snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}#snow i{position:absolute;top:-16px;border-radius:50%;background:white;box-shadow:0 0 4px #fff9;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(6vw,calc(100vh + 36px),0)}}#winter{position:absolute;right:14px;top:14px;background:#063d36aa;color:white;padding:7px 12px;border-color:#ffc978}
 @media(max-width:980px){#a{grid-template-columns:repeat(3,1fr)}#tokens button{padding:6px 3px}}
-@media(max-width:720px),(max-height:620px){#work{display:block}#tokens{grid-template-columns:repeat(3,1fr);top:56px;padding:5px;gap:3px;margin-bottom:10px}#tokens button,#a button{font-size:12px;padding:4px 2px}#atlas button{font-size:11px;padding:4px}#a{gap:5px}#s1 .card div{max-width:110px}}
-@media(max-width:550px){#s1 .card div{width:26%;margin:0}#s1 .card{padding:8px}#atlas button{font-size:10px;padding:3px}#atlas button b{display:none}}
-</style><main><div id="snow" aria-hidden="true"></div><header><button id="winter" onclick="snowfall()">❄ Nieve</button><div><small>Español · A2 · 60 minutos</small><h1>Entre luces<br><em>y palmeras</em></h1>Un viaje navideño por España y América Latina<a href="#s1">Empezar el viaje ↓</a></div></header><nav></nav><div id="lesson"></div><footer>✦ ¡Feliz Navidad! ✦</footer></main>
+@media(max-width:720px),(max-height:620px){#work{display:block}#tokens{grid-template-columns:repeat(3,1fr);top:56px;padding:5px;gap:3px;margin-bottom:10px}#tokens button,#a button{font-size:12px;padding:4px 2px}#atlas button{font-size:11px;padding:4px}#a{gap:5px}#s1 .card div{max-width:100%}#s1 .card{padding:8px}}
+@media(max-width:550px){#s1 .card div{width:38%;margin:0}#s1 .card{padding:8px}#atlas button{font-size:10px;padding:3px}#atlas button b{display:none}}
+@media(min-width:721px) and (max-width:1100px){#a{grid-template-columns:repeat(3,1fr)}}@media(max-width:550px){#a{grid-template-columns:repeat(2,1fr)}} </style><main><div id="snow" aria-hidden="true"></div><header><button id="winter" onclick="snowfall()">❄ Nieve</button><div><small>Español · A2 · 60 minutos</small><h1>Entre luces<br><em>y palmeras</em></h1>Un viaje navideño por España y América Latina<a href="#s1">Empezar el viaje ↓</a></div></header><nav></nav><div id="lesson"></div><footer>✦ ¡Feliz Navidad! ✦</footer></main>
 <script>
 const $=id=>document.getElementById(id),join=(a,f)=>a.map(f).join(''),mix=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),pic=(n,c='food')=>'<div class="'+c+'" style="background-position:'+n%4*100/3+'% '+Math.floor(n/4)*50+'%"></div>',btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',card=s=>'<div class="card">'+s+'</div>'
 let num=0
