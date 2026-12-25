@@ -1,0 +1,64 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deberes · Una noche de Navidad · A1</title>
+<link rel=stylesheet href="../../entre-luces-y-palmeras/0.css"><link rel=stylesheet href="../../entre-luces-y-palmeras/bosque.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#042e29;color:#fff4d9;font:17px/1.55 system-ui}body:before{content:"";position:fixed;inset:0;background-size:100% 100%;z-index:-1}
+header{background-size:cover;background-position:center;position:relative;text-align:center;padding:65px 15px;isolation:isolate}header:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#02261e33,#002721cc,#00261e33);z-index:-1}h1,h2{font:normal clamp(38px,6vw,80px)/1.07 Georgia;margin:14px 0;text-shadow:0 3px 12px #012}em,small,b,summary{color:#ffda8b}small{font:bold 13px system-ui;letter-spacing:2px}h2{font-size:clamp(29px,4vw,47px)}nav{display:flex;align-items:center;justify-content:center;gap:14px;position:sticky;top:0;background:#062f2bf7;border-block:1px solid #ba9355;z-index:5;padding:9px}a{color:inherit;text-decoration:none;padding:3px 10px;border-radius:20px}a:hover{background:#904037}main{width:min(920px,86%);margin:auto}section{scroll-margin-top:54px;padding-top:30px;text-align:center}section:before{content:'✧ ─── ✦ ─── ✧';color:#ffcd75}form{background:#11483ff7;border:1px solid #a68a58;border-radius:18px;padding:12px clamp(12px,3vw,32px);text-align:left}details{margin:14px auto;padding:10px;border-radius:10px;background:#062c29ce}summary,button,select{cursor:pointer}label{display:block;font:21px/1.6 Georgia}article{padding:10px 0;border-bottom:1px solid #ffdb932e}input,select,button{font:600 16px system-ui;padding:8px 11px;border:1px solid #cfa867;background:#f8ecd5;color:#103b33;border-radius:9px;max-width:100%;margin:4px}input{width:181px}button{background:#862438;color:#fff5da}button:hover{background:#a82d3a}button.secondary{background:#073631}button:disabled{opacity:.5;cursor:default}.ok input,.ok select{background:#d6eec9}.bad input,.bad select{background:#ffdfda}.ok .note{color:#d5f7c0}.note{font-size:15px;color:#ffd9a3}.note:empty{display:none}.actions{text-align:center;padding:14px 0}output{display:block;text-align:center;color:#ffde9e}footer{text-align:center;padding:30px 0 70px}.bank{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0}.bank span{border:1px solid #c09562;border-radius:16px;background:#772030;padding:4px 12px}#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}#snow i{position:absolute;height:4px;width:4px;top:-10px;background:white;border-radius:50%;opacity:.6;animation:fall 13s linear infinite}@keyframes fall{to{transform:translate(5vw,110vh)}}@media(prefers-reduced-motion:reduce){#snow{display:none}}@media(max-width:620px){main{width:93%}nav{gap:4px}label{font-size:18px}body{font-size:16px}header{padding:35px 10px}input{width:157px}}
+</style></head>
+<body><div id="snow" aria-hidden="true"></div><header><small>DEBERES · A1 · 15–20 МИН</small><h1 lang="es">Una noche<br><em>de Navidad</em></h1>Возвратные глаголы · por / para</header>
+<nav><a href="#s1">01</a><a href="#s2">02</a><a href="#s3">03</a><b id="total" aria-live="polite">0 / 24</b></nav>
+<main><div id="tasks"></div><footer><div id="end"></div><h2>¡Feliz Navidad!</h2><button class="secondary" id="restart">Начать заново</button></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+const tasks=[
+['Antes de la cena','Впиши местоимение и глагол в настоящем времени. Для ударения можно скопировать é или ú. Глагол в скобках поможет выбрать форму.','Например, yo + ducharse → me ducho. Сначала определи, кто выполняет действие. Yo → me, tú → te, él / ella → se, nosotros → nos, vosotros → os, ellos → se.',[
+['Yo _ para la fiesta de Navidad. (arreglarse)','me arreglo','После yo ставим me. У глагола на -ar окончание -o.'],
+['Tú _ delante del espejo. (peinarse)','te peinas','Для tú нужны te и окончание -as.'],
+['Mi hermana _ un jersey con renos. (ponerse)','se pone','Mi hermana = ella. Подбери местоимение для третьего лица.'],
+['Mi hermano y yo _ de verde. (vestirse)','nos vestimos','Mi hermano y yo = nosotros. В этой форме сохраняется e.'],
+['Vosotros _ una foto junto al belén. (hacerse)','os hacéis','Для vosotros нужно os. Проверь ударение в hacéis.'],
+['Los niños _ con la piñata. (divertirse)','se divierten','Los niños = ellos. В корне глагола e меняется на ie.'],
+['Al llegar a casa, yo _ el abrigo. (quitarse)','me quito','Кто снимает пальто? Для yo нужны me и окончание -o.'],
+['Toda la familia _ en casa de Ana. (reunirse)','se reúne','La familia — единственное число. Ударение падает на ú.']
+]],
+['Por las calles de Madrid','Выбери por или para. После проверки посмотри, почему подходит именно этот предлог.','Por — часть дня или маршрут. Para — получатель или цель. Например, por la mañana, por el parque, para Ana, para cantar.',[
+['Salimos de casa _ la mañana.','por','Часть дня — por la mañana.'],
+['Vamos a la Plaza Mayor _ comprar adornos.','para','Цель похода — купить украшения.'],
+['Caminamos _ las calles del centro.','por','Маршрут — идём по улицам центра.'],
+['Estas velas son _ mi abuela.','para','Получатель — бабушка.'],
+['Compramos una estrella _ decorar el árbol.','para','Цель — украсить ёлку.'],
+['Paseamos _ el mercadillo de Navidad.','por','Маршрут — гуляем по ярмарке.'],
+['El turrón es _ mis primos.','para','Получатели — двоюродные братья и сёстры.'],
+['Volvemos a casa _ la tarde.','por','Часть дня — por la tarde.']
+]],
+['¡Ya es Nochebuena!','Закончи рассказ Лусии. В поля впиши глаголы из списка вместе с местоимениями. Используй каждый глагол один раз. В остальных пропусках выбери предлог.','Disfrazarse de — переодеваться в кого-то, sentarse a la mesa — садиться за стол, abrazarse — обниматься, ponerse — надевать. Слова todos и nosotros в рассказе относятся к Лусии и её семье.',[
+['¡Hola! Soy Lucía. Esta noche yo _ un vestido rojo.','me pongo','Лусия надевает платье. У poner в форме yo появляется g.'],
+['Mi padre tiene una barba blanca y un gorro rojo. ¡Hoy _ de Papá Noel!','se disfraza','Папа переодевается в Санту. Mi padre = él.'],
+['Tiene una bolsa llena de regalos _ los niños.','para','Для кого подарки? Для детей.'],
+['Los niños corren _ el jardín.','por','Где они бегают? По саду.'],
+['A las nueve, mi familia y yo _ a la mesa.','nos sentamos','Мы садимся за стол. В форме nosotros у sentarse сохраняется e.'],
+['Después de cenar, mi madre toca la guitarra _ cantar villancicos con nosotros.','para','Зачем мама играет на гитаре? Чтобы вместе петь колядки.'],
+['Mi tío trabaja _ la noche, pero hoy está aquí.','por','Часть дня — por la noche.'],
+['A las doce, todos nosotros _ y decimos «¡Feliz Navidad!».','nos abrazamos','В полночь мы обнимаемся. Для nosotros нужны nos и окончание -amos.']
+]]]
+const fields=[],scores=[0,0,0],checked=[false,false,false]
+const normalize=v=>v.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]+$/,'').normalize('NFC')
+function valid(v,key){let x=normalize(v);return x===key||key==='os hacéis'&&x==='os hacéis una foto'}
+function summary(){let n=scores.reduce((a,b)=>a+b,0);$('total').textContent='Верно · '+n+' / 24';$('end').textContent=n===24?'¡Excelente! Все 24 ответа верны.':checked.every(Boolean)?'Проверь отмеченные ответы ещё раз.':''}
+tasks.forEach(([title,desc,tip,rows],k)=>{
+let sec=document.createElement('section');sec.id='s'+(k+1)
+sec.innerHTML='<h2 lang="es">'+(k+1)+'. '+title+'</h2>'+desc+(k===2?'<div class="bank"><span>abrazarse</span><span>ponerse</span><span>disfrazarse</span><span>sentarse</span></div>':'')+'<details><summary>Подсказка</summary>'+tip+'</details><form autocomplete="off">'+rows.map(([line,key],i)=>'<article><label lang="es">'+(i+1)+'. '+line.replace('_',key==='por'||key==='para'?'<select><option value="">…</option><option>por</option><option>para</option></select>':'<input spellcheck="false" autocapitalize="off" placeholder="…">')+'</label><div class="note"></div></article>').join('')+'<div class="actions"><button type="submit">Проверить ответы</button><button type="button" class="secondary" disabled>Показать ответы</button></div><output></output></form>'
+$('tasks').append(sec)
+let form=sec.querySelector('form'),out=form.querySelector('output'),show=form.querySelector('.secondary'),list=[...form.querySelectorAll('input,select')]
+fields.push(list)
+function count(){scores[k]=list.filter(e=>e.closest('article').className==='ok').length;summary()}
+list.forEach(e=>e.oninput=()=>{let row=e.closest('article');row.className='';row.querySelector('.note').textContent='';out.textContent='';checked[k]=false;count()})
+form.onsubmit=event=>{event.preventDefault();let attempted=false
+list.forEach((e,i)=>{let row=e.closest('article'),[,key,why]=rows[i],ok=valid(e.value,key),empty=!e.value.trim();if(!empty)attempted=true
+row.className=ok?'ok':'bad';row.querySelector('.note').textContent=ok?'✓ '+(key==='por'||key==='para'?why:'¡Muy bien!'):empty?'Впиши или выбери ответ.':'Попробуй ещё раз. '+why})
+checked[k]=true;count();show.disabled=!attempted||scores[k]===8;out.textContent=scores[k]+' / 8 '+(scores[k]===8?'¡Perfecto!':'· Исправь выделенные ответы и проверь ещё раз.')}
+show.onclick=()=>list.forEach((e,i)=>{if(!valid(e.value,rows[i][1]))e.closest('article').querySelector('.note').textContent='Ответ — '+rows[i][1]+'. '+rows[i][2]})
+})
+$('restart').onclick=()=>{if(fields.flat().some(e=>e.value)&&!confirm('Очистить все ответы?'))return;fields.flat().forEach(e=>{e.value='';e.oninput()});document.querySelectorAll('form .secondary').forEach(b=>b.disabled=true);document.querySelectorAll('details').forEach(d=>d.open=false);window.scrollTo(0,0)}
+$('snow').innerHTML=Array.from({length:45},()=>'<i style="left:'+Math.random()*100+'%;animation-delay:-'+Math.random()*17+'s;animation-duration:'+(8+Math.random()*11)+'s"></i>').join('')
+summary()
+</script></body></html>
