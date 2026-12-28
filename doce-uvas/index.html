@@ -19,6 +19,12 @@ section{padding:80px max(4%,calc((100% - 1160px)/2)) 95px;min-height:85vh;positi
 #gift .art,#gift .prize,.ball .art{filter:url(#cut)}#gift .prize{animation:rise .95s both}#s1 .split>div:first-child{background:radial-gradient(ellipse,#572d112e,transparent 65%)}
 @media(min-width:781px){#s2{padding-top:32px}#s2 h2{margin-bottom:4px}#s2>p{margin:8px auto}#s2 #set{margin-top:24px}#activity button{font-size:16px;padding:7px 15px}}
 
+#toast h3{color:var(--gold);font-size:clamp(38px,4vw,60px);margin:10px auto}
+#toast>div{font-size:clamp(20px,2vw,28px);line-height:1.35}
+#toast{min-height:190px;display:grid;align-content:center}
+.wheelbox,#bucket{cursor:pointer}
+#collection button:hover .art,.grape:hover .art{scale:1.06}
+#collection .art,.grape .art{transition:scale .35s}
 </style><svg width=0 height=0 style="position:absolute"><filter id=cut color-interpolation-filters=sRGB><feColorMatrix type=matrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 5 5 0 0 -.36"/></filter></svg><header><canvas id=sky></canvas><small>Español con Valeria　 /　 A2</small><h1>12 uvas, <i>12 deseos</i></h1><p>Una noche para recordar, celebrar y soñar.</p><a class=primary href="#s0">Empezar la noche ↓</a></header><nav id=noche><div id=dial><span></span><span></span></div><b id=time></b></nav><main></main>
 <script>
 const $=id=>document.getElementById(id), main=document.querySelector('main'),times=['22:00','22:30','23:00','23:30','23:40','23:50','23:59','00:00'],titles=['Mi año en cinco momentos','¿Qué hay en la caja?','Una noche, cuatro países','','Pide un deseo','La ruleta del futuro','Las doce campanadas','¡Feliz Año Nuevo!'],data={},top3=[],used=new Set()
@@ -77,12 +83,12 @@ $('count').textContent='Mi top 3 · '+top3.length+' / 3'
 function openBox(n=gifts%8){
 gifts=n+1;let box=$('gift');if(box.classList.contains('open'))box.querySelector('.lid').animate([{opacity:0},{opacity:1,transform:'translateY(-39%) scale(.91)',offset:.18},{opacity:0,transform:'translate(40%,-80%) rotate(30deg)'}],700);box.classList.remove('open')
 box.querySelector('.prize')?.remove()
-requestAnimationFrame(()=>requestAnimationFrame(()=>{box.classList.add('open');box.insertAdjacentHTML('beforeend',art(n,true,'prize'))}))
+requestAnimationFrame(()=>requestAnimationFrame(()=>{if(gifts!==n+1)return;box.querySelector('.prize')?.remove();box.classList.add('open');box.insertAdjacentHTML('beforeend',art(n,true,'prize'));animateObject(box.querySelector('.prize'),n,780)}))
 $('item').innerHTML=gl('['+things[n]+']')
 $('item').animate([{opacity:0},{opacity:1}],800)
 $('progress').textContent='Objeto 0'+(n+1)+' / 08'
 $('next').textContent=n===7?'Volver a empezar':'Siguiente sorpresa'
-$('collection').children[n].innerHTML=art(n,true)
+$('collection').children[n].innerHTML=art(n,true);animateObject($('collection').children[n].firstChild,n,120)
 }
 let step=0
 const steps=[
@@ -110,7 +116,8 @@ for(let k=-2;k<=2;k++){c.save();c.rotate(k*Math.PI/20);c.beginPath();c.arc(472,0
 c.rotate(Math.PI/4)}
 }
 function grape(i,e){used.add(i);e.classList.add('eaten');e.disabled=true
-$('toast').innerHTML='<small>'+used.size+' / 12 · '+words[i]+'</small><h3>'+wishes[i].split('|')[0]+'</h3>'+wishes[i].split('|')[1]
+$('toast').innerHTML='<small>'+used.size+' / 12</small><h3>'+words[i]+'</h3><div>'+wishes[i].split('|')[0]+'</div>'
+move12($('toast'),[{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],550)
 if(used.size===12){clock(7);burst();$('finish').hidden=false;$('final').hidden=false;card()}}
 function replay(){used.clear();document.querySelectorAll('.grape').forEach(e=>{e.classList.remove('eaten');e.disabled=false});$('toast').textContent='¡Pide un deseo!';$('finish').hidden=$('final').hidden=true;clock(6)}
 const layout=[
@@ -147,4 +154,28 @@ requestAnimationFrame(frame)}
 requestAnimationFrame(frame)}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)sky()
 window.addEventListener('resize',track)
+function move12(el,frames,duration,delay=0){
+ if(el&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate(frames,{duration,delay,easing:'ease-in-out'})
+}
+const gestures=[
+ [{rotate:'0deg'},{rotate:'-14deg',translate:'0 -6%'},{rotate:'9deg'},{rotate:'0deg'}],
+ [{rotate:'0deg'},{rotate:'17deg',translate:'7% -9%'},{rotate:'12deg'},{rotate:'0deg'}],
+ [{translate:'0 0'},{translate:'0 -13%',rotate:'-9deg'},{translate:'0 0'},{translate:'0 -7%',rotate:'9deg'},{translate:'0 0'}],
+ [1,1.3,1.04,1.36,1.1,1.23,1].map((x,i)=>({filter:'brightness('+x+')',rotate:(i%2?-4:0)+'deg'})),
+ [{rotate:'0deg'},{rotate:'-31deg',translate:'-4% -4%'},{rotate:'6deg'},{rotate:'0deg'}],
+ [{scale:'1'},{scale:'1.1 .9'},{scale:'.96 1.06',translate:'0 -9%'},{scale:'1'}],
+ [{translate:'0 0'},{translate:'-10% 0',rotate:'-6deg'},{translate:'11% -4%',rotate:'6deg'},{translate:'0 0'}],
+ [0,-9,9,-8,8,-6,6,-3,3,0].map(x=>({rotate:x+'deg'}))
+]
+function animateObject(el,n,delay){move12(el,gestures[n],1150,delay)}
+document.querySelectorAll('.ball').forEach(el=>el.addEventListener('click',()=>move12(el.firstChild,gestures[0],850)))
+document.querySelector('.wheelbox').addEventListener('click',()=>{let b=document.querySelector('#s4 .primary');if(!b.disabled)b.click()})
+document.querySelector('#s4 .primary').addEventListener('click',()=>move12(document.querySelector('.wheelbox .art'),[{rotate:'0deg'},{rotate:'-360deg'}],2900))
+$('activity').addEventListener('click',e=>{if(e.target.closest('#bucket'))water()})
+const reveal12=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(!entry.isIntersecting)return
+ move12(entry.target,[{opacity:0,scale:'.87'},{opacity:1,scale:'1'}],710)
+ reveal12.unobserve(entry.target)
+}))
+document.querySelectorAll('.ball .art,.wheelbox .art,#gift,#post,.grape .art').forEach(el=>reveal12.observe(el))
 </script></html>
