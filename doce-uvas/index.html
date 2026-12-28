@@ -29,9 +29,6 @@ section{padding:80px max(4%,calc((100% - 1160px)/2)) 95px;min-height:85vh;positi
 #glints span{position:absolute;top:102%;width:3px;height:3px;background:#ffe4a0;border-radius:50%;box-shadow:0 0 7px 2px #ffc14eaa;animation:floatGold linear infinite}
 #glints span:nth-child(5n){width:11px;height:11px;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 @keyframes floatGold{0%,100%{opacity:0}24%,62%,85%{opacity:var(--shine)}43%,74%{opacity:.08}100%{transform:translate(var(--drift),-108vh) rotate(150deg)}}
-.ball[aria-pressed=true]{color:#ffe0a0;filter:drop-shadow(0 0 11px #ffc154bb)}
-.ball[aria-pressed=true] .art{background-color:#ffce651a;background-blend-mode:screen;clip-path:ellipse(40% 47% at 50% 49%)}
-.ball[aria-pressed=true]:after{content:'';position:absolute;inset:var(--len) 5% auto;height:auto;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 30px #ffdb8155;pointer-events:none}
 #answer:empty{margin:0}.prompt{margin:24px auto;max-width:730px;padding:15px 8px;background:linear-gradient(90deg,transparent,#1a2e49,transparent)}
 .prompt .gloss{font:italic 500 clamp(24px,3vw,34px) var(--font);border:0}.prompt input{text-align:center}
 details{max-width:1000px}summary{display:flex;align-items:center;justify-content:center;gap:14px;font:500 clamp(24px,3vw,32px) var(--font);color:#fff1cf;margin:26px auto 18px}
