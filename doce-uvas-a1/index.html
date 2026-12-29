@@ -46,21 +46,21 @@ summary::-webkit-details-marker{display:none}summary:before,summary:after{conten
 @media(max-width:620px){.phrases{grid-template-columns:1fr}.phrase{font-size:16px;padding:12px 32px 12px 15px}}
 @media(prefers-reduced-motion:reduce){#glints{display:none}}
 #bucket .art{filter:url(#cut)}#bucket{mix-blend-mode:screen}#stream{mask-image:linear-gradient(black 88%,transparent 100%)}
-#item button,#models button,select{font:18px 'DM Sans',sans-serif}select{color:#ffdc95;background:#102441;border:1px solid #caa35a;border-radius:10px;padding:7px}.choices,#models{margin:14px auto}.choices button{font:18px 'DM Sans',sans-serif}#sentence{color:#73322c;font-weight:bold}#question{font-size:26px}#collection button{color:#fff}.letter input{color:#321e15}.prompt input{display:block;margin:auto}</style><svg width=0 height=0 style="position:absolute"><filter id=cut color-interpolation-filters=sRGB><feColorMatrix type=matrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 5 5 0 0 -.36"/></filter></svg><header><canvas id=sky></canvas><small>Español con Valeria　 /　 A1</small><h1>12 uvas, <i>12 deseos</i></h1><p>Mi año, mis sueños y la noche de Año Nuevo</p><a class=primary href="#s0">Empezar la noche ↓</a></header><nav id=noche><div id=dial><span></span><span></span></div><b id=time></b></nav><main></main>
+#item button,#models button,select{font:18px 'DM Sans',sans-serif}select{color:#ffdc95;background:#102441;border:1px solid #caa35a;border-radius:10px;padding:7px}.choices,#models{margin:14px auto}.choices button{font:18px 'DM Sans',sans-serif}#sentence{color:#73322c;font-weight:bold}#question{font-size:26px}#collection button{color:#fff}.letter input{color:#321e15}.prompt input{display:block;margin:auto}.guide{display:block;color:#cadbf0;font:16px/1.45 Arial,sans-serif;margin:8px auto 16px;max-width:680px}#toast .guide{font-size:21px;margin-top:0}#note{position:relative;width:min(94%,470px);margin:18px auto}#past{width:100%;margin:0;border:0;border-radius:2px;padding:18px;transition:none}#past::placeholder{color:#806949}#flame{position:absolute;top:-90px;left:0;pointer-events:none;width:100%;z-index:2}#fullLine{color:#ffdc94;margin:12px auto}</style><svg width=0 height=0 style="position:absolute"><filter id=cut color-interpolation-filters=sRGB><feColorMatrix type=matrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 5 5 0 0 -.36"/></filter></svg><header><canvas id=sky></canvas><small>Español con Valeria　 /　 A1</small><h1>12 uvas, <i>12 deseos</i></h1><p>Mi año, mis sueños y la noche de Año Nuevo</p><a class=primary href="#s0">Empezar la noche ↓</a></header><nav id=noche><div id=dial><span></span><span></span></div><b id=time></b></nav><main></main>
 <script>
 const $=id=>document.getElementById(id), main=document.querySelector('main'),times=['22:00','22:30','23:00','23:30','23:40','23:50','23:59','00:00'],titles=['Mi año en cinco recuerdos','¿Qué hay en la caja?','Una noche, cuatro países','','Pide un deseo','La ruleta del futuro','Las doce campanadas','¡Feliz Año Nuevo!'],data={},used=new Set()
 let page=0,channel=0,gifts=0,turn=0
 const btn=(label,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+label+'</button>',field=(id,h)=>'<input maxlength="95" autocomplete="off" id="'+id+'" placeholder="'+h+'" aria-label="'+h+'" oninput="data[this.id]=this.value.trim()">',fill=()=>document.querySelectorAll('input').forEach(e=>e.value=data[e.id]||''),gl=s=>s.replace(/\[([^|]+)\|([^\]]+)\]/g,(_,a,b)=>btn(a,'this.nextElementSibling.hidden=!this.nextElementSibling.hidden','gloss')+'<span class=ru hidden>'+b+'</span>'),bank=s=>'<div class=phrases>'+s.split(';').map(x=>{let [a,b]=x.split('|');return '<button class=phrase aria-expanded=false onclick="this.setAttribute( &quot;aria-expanded&quot;,this.getAttribute(&quot;aria-expanded&quot;)!==&quot;true&quot;)"><span>'+a+'</span><em>'+b+'</em></button>'}).join('')+'</div>'
 function clock(i){$('time').textContent=times[i];let [h,m]=times[i].split(':').map(Number);document.querySelectorAll('#dial span').forEach((e,j)=>e.style.transform='rotate('+(j?m*6:h*30+m/2)+'deg)')}
-const moments=['Mi comida','Mi día feliz','Mi lugar','Mi canción','Mi gente']
+const moments=['Mi mayor logro','El momento más feliz','Un lugar especial','Algo nuevo que he aprendido','El momento más divertido']
 const memories=[
-['¿Cuál es tu comida favorita?|Какая твоя любимая еда?','Me gusta la pizza.','Me gusta el sushi.','Me gusta la pasta.'],
-['¿Cuál es tu día favorito del año?|Какой день в году твой любимый?','Mi cumpleaños.','El primer día de vacaciones.','El día de Navidad.'],
-['¿Qué lugar te gusta mucho?|Какое место тебе очень нравится?','Me gusta la playa.','Me gusta mi ciudad.','Me gusta el parque.'],
-['¿Cuál es tu canción del año?|Какая у тебя песня года?','Mi canción es…'],
-['¿Con quién pasas buenos momentos?|С кем ты хорошо проводишь время?','Con mi familia.','Con mis amigos.','Con mi perro.']]
+['Este año he conseguido','В этом году мне удалось','hablar español','leer un libro','correr cinco kilómetros'],
+['Este año he sido muy feliz','В этом году я был(а) очень счастлив(а)','con mi familia','en vacaciones','en mi cumpleaños'],
+['Este año he visitado','В этом году я посетил(а)','una ciudad nueva','un museo','un parque precioso'],
+['Este año he aprendido a','В этом году я научился / научилась','bailar','cocinar','nadar'],
+['Este año me he reído mucho','В этом году я много смеялся / смеялась','con mis amigos','en una fiesta','en el cine']]
 function options(id,items){return '<div class=choices>'+items.map(x=>'<button data-field="'+id+'" onclick="chooseA1(this)">'+x+'</button>').join('')+'</div>'}
-function chooseA1(b){let el=$(b.dataset.field);el.classList.remove('burn');el.value=b.textContent;el.dispatchEvent(new Event('input',{bubbles:true}));el.focus({preventScroll:true})}
+function chooseA1(b){let el=$(b.dataset.field);if(el.id==='past')resetPaper();el.value=b.textContent;el.dispatchEvent(new Event('input',{bubbles:true}));el.focus({preventScroll:true})}
 const things=['doce uvas|двенадцать виноградин','una copa de cava|бокал кавы','un muñeco de Año Viejo|чучело уходящего года','una cerilla|спичка','un cubo de agua|ведро воды','tres patatas|три картофелины','una maleta|чемодан','un reloj|часы']
 const countries=['España','Ecuador','Cuba','Perú'],stories=[
 '¡Hola! Soy Inés. Vivo en Madrid. En [Nochevieja|новогоднюю ночь] vemos el reloj de la Puerta del Sol en la tele. A las doce comemos [doce uvas|двенадцать виноградин]. Una uva por cada [campanada|удар часов]. Son doce meses, ¡doce uvas para tener [buena suerte|удачу]! Mis padres [brindan|поднимают бокалы] con [cava|кавой — испанским игристым вином].',
@@ -69,11 +69,43 @@ const countries=['España','Ecuador','Cuba','Perú'],stories=[
 '¡Hola! Soy Luis, de Lima. Aquí decimos [papa|картофелина] y en España dicen patata. Mi tía pone tres papas [debajo de una silla|под стул]. Una está [pelada|очищена], otra está [a medio pelar|очищена наполовину] y otra tiene [cáscara|кожуру]. A las doce elijo una [sin mirar|не глядя]. ¿Mucho o poco dinero este año? ¡Es un juego!']
 function tv(i){channel=i;document.querySelector('.knob').style.transform='rotate('+(i*55)+'deg)';$('screen').animate([{opacity:.2,transform:'scaleY(.04)'},{opacity:1,transform:'scaleY(1)'}],340);$('remote').innerHTML=countries.map((x,j)=>btn('0'+(j+1)+'　'+x,'tv('+j+')',i===j?'on':'')).join('');$('screen').innerHTML='<small>EN DIRECTO　 /　 '+['INÉS · MADRID','MATEO · QUITO','ANA · LA HABANA','LUIS · LIMA'][i]+'</small><p>'+gl(stories[i])+'</p>';$('activity').innerHTML=[
 gl('<h3>[¿Y tú? ¿Quieres comer doce uvas en Nochevieja?|А ты хочешь съесть 12 виноградин в новогоднюю ночь?]</h3><p>Sí, quiero probar.　/　No, gracias.　/　No sé.</p>'),
-gl('<h3>[Quiero dejar atrás…|Хочу оставить в прошлом…]</h3>')+options('past',['el estrés','el miedo','las prisas'])+field('past','Otra idea…')+btn('Quemar el papel','burn()'),
+gl('<h3>[Quiero dejar atrás…|Хочу оставить в прошлом…]</h3>')+options('past',['el estrés','el miedo','las prisas'])+'<div id=note>'+field('past','Otra idea…')+'<canvas id=flame></canvas></div>'+btn('Quemar el papel','burn()'),
 gl('<h3>[¿Qué se lleva el agua?|Что уносит вода? Выбери слова и вылей воду.]</h3>')+['el miedo','las dudas','el estrés','las prisas'].map(x=>btn(x,'this.classList.toggle(&quot;on&quot;)','bad')).join('')+'<div id=pour><div id=bucket>'+art(4,true)+'</div><canvas width=600 height=360 id=stream></canvas></div>'+btn('¡Fuera lo malo!','water()'),
 gl('<h3>[Elige una papa.|Выбери одну картофелину.]</h3>')+[1,2,3].map(n=>btn('¿ '+n+' ?','potato(this)','pot')).join('')][i]+'<p id=result aria-live=polite></p>';if($('past'))$('past').value=data.past||'';if(i===1)$('past').className='paper';luck=Math.floor(Math.random()*3)}
 let luck
-function burn(){if(!data.past)return $('result').textContent='Escribe algo primero.';$('past').classList.add('burn');$('result').textContent='¡Adiós! Tu frase queda en la postal.'}
+function resetPaper(){
+ let p=$('past');p.style.opacity=1;p.disabled=false;$('flame').hidden=true;$('result').textContent=''
+}
+function burn(){
+ const p=$('past'),cv=$('flame')
+ if(p.disabled||!data.past){$('result').textContent='Elige una palabra o escribe tu idea. · Выбери слово или напиши свой вариант.';return}
+ const w=p.offsetWidth,h=p.offsetHeight,start=performance.now(),ctx=cv.getContext('2d')
+ cv.width=w*2;cv.height=(h+95)*2;ctx.scale(2,2);cv.hidden=false;p.disabled=true;p.style.opacity=0
+ const msg=data.past
+ function frame(now){
+ if(!cv.isConnected||cv.hidden||cv.tick!==start)return
+ const t=(now-start)/1000,base=90+h,edge=x=>base+12-(h+29)*t/2.5+5*Math.sin(x*.063)+3*Math.cos(x*.17+t*5)+2*Math.sin(x*.37)
+ ctx.clearRect(0,0,w,h+95)
+ ctx.save();ctx.beginPath();ctx.moveTo(0,90);ctx.lineTo(w,90)
+ for(let x=w;x>=0;x-=2)ctx.lineTo(x,Math.max(90,Math.min(base,edge(x))))
+ ctx.closePath();ctx.clip();ctx.fillStyle='#ffedbe';ctx.fillRect(0,90,w,h)
+ ctx.fillStyle='#48230e';ctx.font='20px DM Sans, sans-serif';ctx.fillText(msg,16,96+h/2,w-32)
+ for(let x=0;x<w;x+=2){ctx.fillStyle='#4b200c';ctx.fillRect(x,edge(x)-6,2,7)}
+ ctx.restore()
+ ctx.globalCompositeOperation='lighter'
+ for(let x=0;x<w;x+=4){
+ let y=edge(x),f=Math.min(1,Math.max(0,t*4),Math.max(0,(2.75-t)*3)),height=f*(28+14*Math.sin(x*.12+t*10)+16*Math.cos(x*.06-t*8)+7*Math.sin(x*4+t*19))
+ if(y<78||height<1)continue
+ let g=ctx.createLinearGradient(x,y+3,x,y-height)
+ g.addColorStop(0,'#ffb51e');g.addColorStop(.33,'#fa4e0099');g.addColorStop(1,'#ff260000');ctx.fillStyle=g
+ ctx.beginPath();ctx.moveTo(x-8,y+2);ctx.quadraticCurveTo(x,y-height*.65,x+12*Math.sin(t*7+x*.07),y-height);ctx.lineTo(x+8,y+2);ctx.fill()
+ if(x%16===0){ctx.fillStyle='#ffb74b';ctx.fillRect(x+6*Math.sin(x+t*5),y-((t*68+x*13)%79),1.6,2.4)}
+ }
+ ctx.globalCompositeOperation='source-over'
+ if(t<2.8)requestAnimationFrame(frame);else{cv.hidden=true;$('result').innerHTML='¡Adiós! '+btn('Otra vez · Ещё раз','resetPaper()')}
+ }
+ cv.tick=start;requestAnimationFrame(frame)
+}
 function water(){let list=[...document.querySelectorAll('.bad.on')].map(e=>e.textContent);if(!list.length)return $('result').textContent='Elige una o varias palabras.';pourWater();$('result').textContent='¡Adiós, '+list.join(', ')+'!'}
 function potato(e){document.querySelectorAll('.pot').forEach((x,j)=>{x.disabled=true;if(x===e){x.classList.add('on');$('result').textContent=['Pelada · Poco dinero.','A medio pelar · Dinero suficiente.','Con cáscara · ¡Mucho dinero!'][(luck+j)%3]}})}
 
@@ -89,6 +121,7 @@ const topics=['Amor','Viajes','Dinero','Salud','Trabajo y estudios','Familia y a
 function askA1(i){let [q,...answers]=qs[i];$('question').innerHTML=gl('['+q+']');$('models').innerHTML=answers.map(a=>btn(a,'saveWish(this)')).join('')}
 function saveWish(b){let e=$('slot');let target=$(e.value);target.value=b.textContent;target.dispatchEvent(new Event('input',{bubbles:true}));e.selectedIndex=(e.selectedIndex+1)%3}
 function spin(b){let w=$('wheel'),i=Math.floor(Math.random()*8);b.disabled=true;$('models').innerHTML='';turn+=5;w.style.transform='rotate('+(turn*360-90-i*45)+'deg)';$('question').textContent='…';setTimeout(()=>{if(!w.isConnected)return;b.disabled=false;askA1(i)},3050)}
+const meanings=['здоровье','любовь','деньги','радость','покой, мир','дружба','успех','путешествия','удача','приключения','счастье','энергия']
 const words=['Salud','Amor','Dinero','Alegría','Paz','Amistad','Éxito','Viajes','Suerte','Aventuras','Felicidad','Energía'],wishes=words.map(x=>'¡Te deseo '+x.toLowerCase()+'!')
 function burst(blue){for(let j=0;j<110;j++){let e=document.createElement('div'),a=Math.random()*6.28,r=60+Math.random()*240;e.className='spark';e.style.cssText='left:'+(blue?50:[23,50,77][j%3])+'%;top:'+(blue?55:25+j%3*12)+'%;background:'+(blue||['gold','white','#ff9477','#77eefe'][j%4]);document.body.append(e);e.animate([{transform:'scale(0)'},{transform:'translate('+Math.sin(a)*r+'px,'+Math.cos(a)*r+'px)'},{transform:'translate('+Math.sin(a)*r+'px,'+(Math.cos(a)*r+300)+'px) rotate(540deg)',opacity:0}],{duration:1900,delay:Math.random()*650}).onfinish=()=>e.remove()}}
 function keys(){return [['Mis recuerdos del año',moments.map((_,i)=>'m'+i)],['Lo que dejo atrás',['past']],['Mis tres deseos',['w0','w1','w2']],['Mi sueño',['dream']],['Mi plan',['promise']],['Mi palabra del año',['word']]]}
@@ -98,12 +131,11 @@ function downloadCard(){card();let a=document.createElement('a');a.download='Mis
 function resetAll(){if(confirm('¿Borrar todas las respuestas y empezar de nuevo?'))location.reload()}
 const art=(n,obj=false,cls='')=>'<span class="art '+(obj?'obj ':'')+cls+'" style="--x:'+n%3*50+'%;--y:'+Math.floor(n/3)*50+'%"></span>'
 const ballIds=[0,1,2,7,6]
-function guess(k){$('feedback').innerHTML=k===gifts-1?'¡Muy bien! '+gl('['+things[k]+']'):'Otra vez…'}
 function openBox(n=gifts%8){
 gifts=n+1;let box=$('gift');if(box.classList.contains('open'))box.querySelector('.lid').animate([{opacity:0},{opacity:1,transform:'translateY(-39%) scale(.91)',offset:.18},{opacity:0,transform:'translate(40%,-80%) rotate(30deg)'}],700);box.classList.remove('open')
 box.querySelector('.prize')?.remove()
 requestAnimationFrame(()=>requestAnimationFrame(()=>{if(gifts!==n+1)return;box.querySelector('.prize')?.remove();box.classList.add('open');box.insertAdjacentHTML('beforeend',art(n,true,'prize'));animateObject(box.querySelector('.prize'),n,780)}))
-$('item').innerHTML='¿Qué es?'+'<div>'+[0,1,2].map(j=>{let k=[n,(n+2)%8,(n+5)%8][(j+n)%3];return btn(things[k].split('|')[0],'guess('+k+')')}).join('')+'</div><div id=feedback></div>'
+$('item').innerHTML=gl('['+things[n]+']')
 $('item').animate([{opacity:0},{opacity:1}],800)
 $('progress').textContent='Objeto 0'+(n+1)+' / 08'
 $('next').textContent=n===7?'Volver a empezar':'Siguiente sorpresa'
@@ -138,17 +170,17 @@ for(let k=-2;k<=2;k++){c.save();c.rotate(k*Math.PI/20);c.beginPath();c.arc(472,0
 c.rotate(Math.PI/4)}
 }
 function grape(i,e){used.add(i);e.classList.add('eaten');e.disabled=true
-$('toast').innerHTML='<small>'+used.size+' / 12</small><h3>'+words[i]+'</h3><div>'+wishes[i].split('|')[0]+'</div>'
+$('toast').innerHTML='<small>'+used.size+' / 12</small><h3>'+words[i]+'</h3><span class=guide lang=ru>'+meanings[i]+'</span><div>'+wishes[i].split('|')[0]+'</div>'
 move12($('toast'),[{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],550)
 if(used.size===12){clock(7);burst();$('finish').hidden=false;$('final').hidden=false;card()}}
 function replay(){used.clear();document.querySelectorAll('.grape').forEach(e=>{e.classList.remove('eaten');e.disabled=false});$('toast').textContent='¡Pide un deseo!';$('finish').hidden=$('final').hidden=true;clock(6)}
 const layout=[
-'<p>'+gl('[Toca una bola. Elige una respuesta o escribe una palabra.|Нажми на шар. Выбери ответ или напиши одно слово.]')+'</p><div class=balls>'+moments.map((x,i)=>'<button style="--len:'+ [30,60,15,60,30][i]+'px" aria-pressed=false class="plain ball" onclick="edit('+i+')">'+art(ballIds[i])+'<span>'+x+'</span></button>').join('')+'</div><div id=answer aria-live=polite></div><details open><summary>Frases para recordar</summary>'+bank('Mi cumpleaños|Мой день рождения;Las vacaciones|Каникулы, отпуск;Me gusta…|Мне нравится…;Mi canción favorita es…|Моя любимая песня…;Con mi familia|С семьёй;Con mis amigos|С друзьями')+'</details>',
-'<p>'+gl('[Abre el regalo. ¿Qué es? Elige la palabra.|Открой подарок. Что это? Выбери слово.]')+'</p><div class=split><div><button class=plain id=gift aria-label="Abrir el regalo" onclick="openBox()">'+art(3)+art(4,false,'lid')+'</button></div><div><small id=progress>Ocho sorpresas</small><h3 id=item>¿Qué será?</h3>'+btn('Abrir el regalo','openBox()','primary" id="next')+'<div class=row id=collection>'+things.map((x,i)=>btn(i+1,'openBox('+i+')')).join('')+'</div></div></div><details open><summary>¿Qué podemos hacer?</summary>'+bank('comer uvas|есть виноград;brindar|поднимать бокалы;quemar un muñeco|сжигать чучело;echar agua|выливать воду;elegir una papa|выбирать картофелину;viajar|путешествовать')+'</details>',
-'<p>'+gl('[Elige un país. Lee y juega. Toca las palabras doradas.|Выбери страну. Прочитай текст и попробуй традицию. Нажми на золотые слова для перевода.]')+'</p><div id=set><div id=screen></div><aside><div class=knob></div><div id=remote></div><div class=speaker></div></aside></div><div id=activity></div>',
-'<p>'+gl('[Elige una opción. Lee tu frase.|Выбери вариант или впиши свой. Прочитай фразу целиком.]')+'</p><div class=letter id=letter></div><details open><summary>Frases útiles</summary>'+bank('Pedir un deseo|Загадать желание;Quiero viajar.|Я хочу путешествовать.;Sueño con un perro.|Я мечтаю о собаке.;Voy a leer más.|Я собираюсь больше читать.;Mi palabra es paz.|Моё слово — мир.;¡Feliz Año Nuevo!|С Новым годом!')+'</details>',
-'<p>'+gl('[Gira la ruleta. Elige una frase para tu postal.|Крути рулетку. Выбери номер желания и нажми на ответ. Можно вписать свой вариант.]')+'</p><div class=split><div class=wheelbox><canvas width=1000 height=1000 id=wheel></canvas>'+art(8,true)+'</div><div>'+btn('Girar la ruleta','spin(this)','primary')+'<h3 id=question>¿Qué quieres?</h3><label>Guardar en <select id=slot><option value=w1>Deseo 2</option><option value=w2>Deseo 3</option><option value=w0>Deseo 1</option></select></label><div id=models></div>'+[0,1,2].map(i=>field('w'+i,'Deseo '+(i+1)+' · Quiero…')).join('')+'<p>Mi palabra del año</p>'+field('word','libertad, calma, aventura…')+'</div></div>',
-'<p>Toca una uva y lee el deseo. ¡Ahora tú! ¿Qué me deseas?</p><div class=split><div class=plate>'+[[37,10],[54,13],[25,24],[44,26],[63,30],[11,39],[32,41],[51,44],[22,55],[42,59],[59,57],[34,71]].map(([x,y],i)=>'<button class="plain grape" style="left:'+x+'%;top:'+y+'%;--r:'+(i*137%100-50)+'deg" aria-label="Uva '+(i+1)+'" onclick="grape('+i+',this)">'+art(5)+'</button>').join('')+'</div><div><div id=toast aria-live=polite>¡Pide un deseo!</div><div id=finish hidden><h3>¡Feliz Año Nuevo!</h3><a href="#final" class=primary>Ver mi postal ↓</a></div><br>'+btn('Repetir las campanadas','replay()')+'</div></div>']
+'<p>Toca una bola. Completa la frase en pretérito perfecto compuesto y léela en voz alta.<span class=guide lang=ru>Нажми на шар. Закончи фразу «В этом году я…» в Pretérito Perfecto Compuesto. Выбери подсказку или впиши свой вариант и прочитай фразу вслух.</span></p><div class=balls>'+moments.map((x,i)=>'<button style="--len:'+ [30,60,15,60,30][i]+'px" aria-pressed=false class="plain ball" onclick="edit('+i+')">'+art(ballIds[i])+'<span>'+x+'</span></button>').join('')+'</div><div id=answer aria-live=polite></div><details open><summary>Frases para recordar</summary>'+bank('Este año he conseguido…|В этом году мне удалось…;Este año he sido muy feliz…|В этом году я был(а) очень счастлив(а)…;Este año he visitado…|В этом году я посетил(а)…;Este año he aprendido a…|В этом году я научился / научилась…;Este año me he reído mucho…|В этом году я много смеялся / смеялась…')+'</details>',
+'<p>Abre el regalo. Lee las palabras y toca el nombre de cada objeto para ver la traducción.<span class=guide lang=ru>Открой подарок. Прочитай слова и нажми на название предмета, чтобы увидеть перевод.</span></p><div class=split><div><button class=plain id=gift aria-label="Abrir el regalo" onclick="openBox()">'+art(3)+art(4,false,'lid')+'</button></div><div><small id=progress>Ocho sorpresas</small><h3 id=item>¿Qué será?</h3>'+btn('Abrir el regalo','openBox()','primary" id="next')+'<div class=row id=collection>'+things.map((x,i)=>btn(i+1,'openBox('+i+')')).join('')+'</div></div></div><details open><summary>¿Qué podemos hacer?</summary>'+bank('comer uvas|есть виноград;brindar|поднимать бокалы;quemar un muñeco|сжигать чучело;echar agua|выливать воду;elegir una papa|выбирать картофелину;viajar|путешествовать')+'</details>',
+'<p>Elige un país. Lee el texto y haz la actividad. Toca las palabras doradas para ver la traducción.<span class=guide lang=ru>Выбери страну. Прочитай текст и выполни задание под телевизором. Нажми на золотые слова, чтобы увидеть перевод.</span></p><div id=set><div id=screen></div><aside><div class=knob></div><div id=remote></div><div class=speaker></div></aside></div><div id=activity></div>',
+'<p>Elige una opción o escribe tu idea. Lee la frase completa.<span class=guide lang=ru>Выбери вариант или впиши свой. Прочитай фразу целиком.</span></p><div class=letter id=letter></div><details open><summary>Frases útiles</summary>'+bank('Pedir un deseo|Загадать желание;Quiero viajar.|Я хочу путешествовать.;Sueño con un perro.|Я мечтаю о собаке.;Voy a leer más.|Я собираюсь больше читать.;Mi palabra es paz.|Моё слово — мир.;¡Feliz Año Nuevo!|С Новым годом!')+'</details>',
+'<p>Gira la ruleta. Elige el número del deseo y toca una respuesta o escribe la tuya.<span class=guide lang=ru>Крути рулетку. Выбери номер желания и нажми на ответ или впиши свой вариант.</span></p><div class=split><div class=wheelbox><canvas width=1000 height=1000 id=wheel></canvas>'+art(8,true)+'</div><div>'+btn('Girar la ruleta','spin(this)','primary')+'<h3 id=question>¿Qué quieres?</h3><label>Guardar en <select id=slot><option value=w1>Deseo 2</option><option value=w2>Deseo 3</option><option value=w0>Deseo 1</option></select></label><div id=models></div>'+[0,1,2].map(i=>field('w'+i,'Deseo '+(i+1)+' · Quiero…')).join('')+'<p>Mi palabra del año</p>'+field('word','libertad, calma, aventura…')+'</div></div>',
+'<p>Toca una uva y lee el deseo. ¿Qué me deseas tú?<span class=guide lang=ru>Нажми на виноградину и прочитай пожелание. А что ты пожелаешь мне?</span></p><div class=split><div class=plate>'+[[37,10],[54,13],[25,24],[44,26],[63,30],[11,39],[32,41],[51,44],[22,55],[42,59],[59,57],[34,71]].map(([x,y],i)=>'<button class="plain grape" style="left:'+x+'%;top:'+y+'%;--r:'+(i*137%100-50)+'deg" aria-label="Uva '+(i+1)+'" onclick="grape('+i+',this)">'+art(5)+'</button>').join('')+'</div><div><div id=toast aria-live=polite>¡Pide un deseo!</div><div id=finish hidden><h3>¡Feliz Año Nuevo!</h3><a href="#final" class=primary>Ver mi postal ↓</a></div><br>'+btn('Repetir las campanadas','replay()')+'</div></div>']
 const indices=[0,1,2,4,5,6]
 main.innerHTML=layout.map((html,i)=>'<section id=s'+i+' class=waiting><small>0'+(i+1)+'　 /　 '+times[indices[i]]+'</small><h2>'+titles[indices[i]]+'</h2>'+html+'</section>').join('')+'<section id=final hidden><h2>¡Feliz Año Nuevo!</h2><p>¡Te deseo mucha suerte!</p><details ontoggle="if(this.open)editor()"><summary>Completar o editar mi postal</summary><div id=fields></div></details>'+btn('Descargar postal · PNG','downloadCard()','primary')+'<canvas id=post></canvas>'+btn('Nuevo alumno','resetAll()')+'</section>'
 function editor(){$('fields').innerHTML=keys().map(([a,k])=>'<p>'+a+'</p>'+k.map(id=>field('edit'+id,a)).join('')).join('');$('fields').querySelectorAll('input').forEach(el=>{let key=el.id.slice(4);el.value=data[key]||'';el.oninput=()=>{data[key]=el.value.trim();if($(key))$(key).value=el.value;card()}})}
@@ -202,9 +234,12 @@ const reveal12=new IntersectionObserver(entries=>entries.forEach(entry=>{
 document.querySelectorAll('.ball .art,.wheelbox .art,#gift,#post,.grape .art').forEach(el=>reveal12.observe(el))
 function edit(i){
  document.querySelectorAll('.ball').forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
- let [q,...answers]=memories[i],box=$('answer')
- box.innerHTML='<div class=prompt>'+gl('['+q+']')+(i===3?'<p>Mi canción favorita es…</p>':options('m'+i,answers))+field('m'+i,i===3?'Título de la canción…':'Tu respuesta…')+'</div>'
- $('m'+i).value=data['m'+i]||''
+ let [start,ru,...answers]=memories[i],box=$('answer'),key='m'+i
+ box.innerHTML='<div class=prompt>'+gl('['+start+'…|'+ru+'…]')+options('ending',answers)+field('ending','Otra idea…')+'<p id=fullLine></p></div>'
+ let input=$('ending')
+ input.value=(data[key]||'').replace(start+' ','')
+ $('fullLine').textContent=data[key]||''
+ input.oninput=()=>{data[key]=input.value.trim()?start+' '+input.value.trim():'';$('fullLine').textContent=data[key]}
  move12(box.firstChild,[{opacity:0,translate:'0 -10px',offset:0},{opacity:0,offset:.3},{opacity:1,translate:'0 0'}],650)
 }
 let pouring=0
