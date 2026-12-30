@@ -120,12 +120,18 @@ function downloadCard(){card();let a=document.createElement('a');a.download='Mis
 function resetAll(){if(confirm('¿Borrar todas las respuestas y empezar de nuevo?'))location.reload()}
 const art=(n,obj=false,cls='')=>'<span class="art '+(obj?'obj ':'')+cls+'" style="--x:'+n%3*50+'%;--y:'+Math.floor(n/3)*50+'%"></span>'
 const ballIds=[0,1,2,7,6]
+function revealGift(){
+ if(!gifts)return openBox()
+ if($('item').querySelector('.gloss'))return
+ $('item').innerHTML=gl('['+things[gifts-1]+']')
+ move12($('item'),[{opacity:0},{opacity:1}],400)
+}
 function openBox(n=gifts%8){
 gifts=n+1;let box=$('gift');if(box.classList.contains('open'))box.querySelector('.lid').animate([{opacity:0},{opacity:1,transform:'translateY(-39%) scale(.91)',offset:.18},{opacity:0,transform:'translate(40%,-80%) rotate(30deg)'}],700);box.classList.remove('open')
 box.querySelector('.prize')?.remove()
 requestAnimationFrame(()=>requestAnimationFrame(()=>{if(gifts!==n+1)return;box.querySelector('.prize')?.remove();box.classList.add('open');box.insertAdjacentHTML('beforeend',art(n,true,'prize'));animateObject(box.querySelector('.prize'),n,780)}))
-$('item').innerHTML=gl('['+things[n]+']')
-$('item').animate([{opacity:0},{opacity:1}],800)
+$('item').innerHTML=btn('Ver nombre','revealGift()')
+box.setAttribute('aria-label','Ver nombre del objeto')
 $('progress').textContent='Objeto 0'+(n+1)+' / 08'
 $('next').textContent=n===7?'Volver a empezar':'Siguiente sorpresa'
 $('collection').children[n].innerHTML=art(n,true);animateObject($('collection').children[n].firstChild,n,120)
@@ -161,7 +167,7 @@ move12($('toast'),[{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],5
 if(used.size===12){clock(7);burst();$('finish').hidden=false;$('final').hidden=false;card()}}
 function replay(){used.clear();document.querySelectorAll('.grape').forEach(e=>{e.classList.remove('eaten');e.disabled=false});$('toast').textContent='¡Pide un deseo!';$('finish').hidden=$('final').hidden=true;clock(6)}
 const layout=[
-'<p>Abre el regalo. ¿Para qué sirve cada objeto en Nochevieja?</p><div class=split><div><button class=plain id=gift aria-label="Abrir el regalo" onclick="openBox()">'+art(3)+art(4,false,'lid')+'</button></div><div><small id=progress>Ocho sorpresas</small><h3 id=item>¿Qué será?</h3>'+btn('Abrir el regalo','openBox()','primary" id="next')+'<div class=row id=collection>'+things.map((x,i)=>btn(i+1,'openBox('+i+')')).join('')+'</div></div></div><details open><summary>¿Qué podemos hacer?</summary>'+bank('quemar|сжигать;tirar|бросать, выливать;esconder|прятать;pedir un deseo|загадывать желание;atraer la buena suerte|привлекать удачу;despedir el año|провожать год;brindar|поднимать бокалы')+'</details>',
+'<p>Abre el regalo. Adivina qué es y toca el objeto para ver su nombre. ¿Para qué sirve cada objeto en Nochevieja?</p><div class=split><div><button class=plain id=gift aria-label="Abrir el regalo" onclick="revealGift()">'+art(3)+art(4,false,'lid')+'</button></div><div><small id=progress>Ocho sorpresas</small><h3 id=item aria-live=polite>¿Qué será?</h3>'+btn('Abrir el regalo','openBox()','primary" id="next')+'<div class=row id=collection>'+things.map((x,i)=>btn(i+1,'openBox('+i+')')).join('')+'</div></div></div><details open><summary>¿Qué podemos hacer?</summary>'+bank('quemar|сжигать;tirar|бросать, выливать;esconder|прятать;pedir un deseo|загадывать желание;atraer la buena suerte|привлекать удачу;despedir el año|провожать год;brindar|поднимать бокалы')+'</details>',
 '<p>Elige un canal. Lee la historia y prueba la tradición debajo del televisor.</p><div id=set><div id=screen></div><aside><div class=knob></div><div id=remote></div><div class=speaker></div></aside></div><div id=activity></div>',
 '<p>Toca una bola y completa la frase. Pulsa las frases doradas para ver la traducción.</p><div class=balls>'+moments.map((x,i)=>'<button style="--len:'+ [30,60,15,60,30][i]+'px" aria-pressed=false class="plain ball" onclick="edit('+i+')">'+art(ballIds[i])+'<span>'+x+'</span></button>').join('')+'</div><div id=answer aria-live=polite></div><details open><summary>Frases para recordar</summary>'+bank('Este año he conseguido…|В этом году мне удалось…;Estoy orgulloso/a de…|Я горжусь…;Por primera vez he…|Впервые я…;Lo mejor de este año ha sido…|Лучшим в этом году было…;Nunca voy a olvidar…|Я никогда не забуду…;Estoy agradecido/a por…|Я благодарен / благодарна за…')+'</details>',
 '<p>Lee el ejemplo de Ana. Después completa las cuatro frases con tus ideas. Pulsa el ejemplo para ver la traducción.</p><div class=letter id=letter></div><details open><summary>Más formas de expresar deseos</summary>'+bank('Pedir un deseo|Загадать желание;Cumplir un sueño|Осуществить мечту;Mi mayor deseo es…|Моё самое большое желание…;El próximo año me gustaría…|В следующем году мне бы хотелось…;Me encantaría…|Мне бы очень хотелось…;Sueño con…|Я мечтаю о…;Espero poder…|Надеюсь, что смогу…;Tengo ganas de…|Мне хочется…;Este año quiero dedicar más tiempo a…|В этом году я хочу уделять больше времени…;Mi propósito de Año Nuevo es…|Моё новогоднее обещание себе…;¡Que se cumplan todos tus deseos!|Пусть исполнятся все твои желания!')+'</details>',
